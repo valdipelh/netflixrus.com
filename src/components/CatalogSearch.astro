@@ -1,0 +1,47 @@
+---
+/** Клиентский поиск по каталогу: карточи отрендерены на сервере, скрипт лишь фильтрует. */
+---
+
+<div class="mb-6 flex flex-wrap items-center gap-3">
+  <label class="relative flex-1 min-w-56">
+    <span class="sr-only">Поиск по каталогу сериалов Netflix</span>
+    <input
+      id="catalog-search"
+      type="search"
+      placeholder="Поиск: Wednesday, Ведьмак, игра в кальмара…"
+      autocomplete="off"
+      class="w-full rounded-xl border border-line bg-panel px-4 py-3 text-base text-white placeholder:text-muted focus:border-brand focus:outline-none"
+    />
+  </label>
+  <p id="catalog-count" class="text-sm text-muted" aria-live="polite"></p>
+</div>
+
+<script>
+  const input = document.getElementById('catalog-search') as HTMLInputElement | null;
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('.serial-card'));
+  const counter = document.getElementById('catalog-count');
+
+  const plural = (n: number) => {
+    const m10 = n % 10, m100 = n % 100;
+    if (m10 === 1 && m100 !== 11) return 'сериал';
+    if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return 'сериала';
+    return 'сериалов';
+  };
+
+  const updateCounter = (n: number) => {
+    if (counter) counter.textContent = `Найдено: ${n} ${plural(n)}`;
+  };
+
+  updateCounter(cards.length);
+
+  input?.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    let shown = 0;
+    for (const card of cards) {
+      const hit = !q || (card.dataset.search ?? '').includes(q);
+      card.hidden = !hit;
+      if (hit) shown++;
+    }
+    updateCounter(shown);
+  });
+</script>

@@ -1,0 +1,73 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-brand: #e50914;
+  --color-brand-hover: #f6121d;
+  --color-brand-soft: #ff525c; /* красный для текста: контраст ≥ 4.5:1 на тёмном */
+  --color-ink: #0b0c0f;
+  --color-panel: #17191f;
+  --color-panel-2: #1e2129;
+  --color-line: #262a33;
+  --color-muted: #a6aab2;
+  --color-kp: #f50;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-ink);
+  color: #e8eaee;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.container-x {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 76rem;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container-x {
+    padding-inline: 1.5rem;
+  }
+}
+
+/* Ссылка «К содержанию» — доступность */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 100;
+  border-radius: 0.5rem;
+  background: var(--color-brand);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  font-weight: 700;
+}
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-hover);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Карточка сериала */
+.card-poster {
+  aspect-ratio: 2 / 3;
+}
+
+/* Фон hero-блока пер-серийной страницы */
+.backdrop-img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
+}

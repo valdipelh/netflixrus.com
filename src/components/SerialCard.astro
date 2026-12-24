@@ -1,0 +1,46 @@
+---
+import type { Serial } from '../utils/serials';
+import { pageUrl } from '../utils/serials';
+
+interface Props {
+  serial: Serial;
+  eager?: boolean;
+}
+
+const { serial, eager = false } = Astro.props;
+const search = `${serial.name} ${serial.ename}`.toLowerCase();
+---
+
+<article
+  class="serial-card group"
+  data-search={search}
+>
+  <a href={pageUrl(serial.slug)} class="block">
+    <div class="card-poster relative overflow-hidden rounded-xl bg-panel-2 ring-1 ring-line transition-shadow group-hover:ring-brand">
+      {serial.poster && (
+        <img
+          src={serial.poster}
+          alt={`Постер сериала ${serial.name}`}
+          width="396"
+          height="594"
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+          class="h-full w-full object-cover"
+        />
+      )}
+      {serial.kpRating && (
+        <span
+          class="absolute bottom-1.5 left-1.5 rounded-md bg-ink/85 px-1.5 py-0.5 text-xs font-bold text-kp"
+        >
+          KP {serial.kpRating.toFixed(1)}
+        </span>
+      )}
+    </div>
+    <h3 class="mt-2 line-clamp-2 text-sm font-bold leading-snug transition-colors group-hover:text-brand">
+      {serial.name}
+    </h3>
+    {serial.year && (
+      <p class="text-xs text-muted">{serial.year}</p>
+    )}
+  </a>
+</article>

@@ -1,0 +1,30 @@
+---
+const nav = [
+  ['#catalog', 'Сериалы Netflix'],
+  ['#gde-smotret', 'Где смотреть'],
+  ['#ploshchadki', 'Площадки'],
+  ['#besplatno', '3 дня бесплатно'],
+];
+---
+
+<header class="sticky top-0 z-50 border-b border-line bg-ink/90 backdrop-blur">
+  <div class="container-x flex h-16 items-center justify-between gap-4">
+    <a href="/" class="flex items-center gap-2 text-lg font-extrabold tracking-tight">
+      <span class="rounded-md bg-brand px-2 py-0.5 text-white">N</span>
+      <span>Netflix<span class="text-brand-soft">Rus</span>.com</span>
+    </a>
+    <nav aria-label="Основная навигация" class="hidden gap-6 text-sm font-semibold md:flex">
+      {nav.map(([href, label]) => (
+        <a href={href} class="text-muted transition-colors hover:text-white">{label}</a>
+      ))}
+    </nav>
+    <a
+      href="https://sakhtv.club"
+      target="_blank"
+      rel="noopener nofollow"
+      class="rounded-lg bg-brand px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-brand-hover"
+    >
+      Смотреть
+    </a>
+  </div>
+</header>

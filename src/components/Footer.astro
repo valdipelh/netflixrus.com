@@ -1,0 +1,48 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-16 border-t border-line bg-panel">
+  <div class="container-x grid gap-8 py-10 sm:grid-cols-3">
+    <div>
+      <p class="mb-2 text-lg font-extrabold">
+        Netflix<span class="text-brand-soft">Rus</span>.com
+      </p>
+      <p class="text-sm leading-relaxed text-muted">
+        Смотрим сериалы Нетфликс на русском: каталог релизов Netflix, где смотреть
+        онлайн и сравнение площадок.
+      </p>
+    </div>
+    <nav aria-label="Разделы сайта" class="text-sm">
+      <p class="mb-2 font-bold">Разделы</p>
+      <ul class="space-y-1.5 text-muted">
+        <li><a class="hover:text-white" href="/#catalog">Все сериалы Netflix</a></li>
+        <li><a class="hover:text-white" href="/#gde-smotret">Где смотреть</a></li>
+        <li><a class="hover:text-white" href="/#ploshchadki">Сравнение площадок</a></li>
+        <li><a class="hover:text-white" href="/#besplatno">3 дня бесплатно</a></li>
+      </ul>
+    </nav>
+    <div class="text-sm">
+      <p class="mb-2 font-bold">Смотреть</p>
+      <ul class="space-y-1.5 text-muted">
+        <li>
+          <a class="font-semibold text-white hover:text-brand-soft" href="https://sakhtv.club" target="_blank" rel="noopener nofollow">
+            SakhTV.Club — 3 дня бесплатно
+          </a>
+        </li>
+        <li><a class="hover:text-white" href="https://hd.kinopoisk.ru" target="_blank" rel="noopener nofollow">Кинопоиск HD</a></li>
+        <li><a class="hover:text-white" href="https://okko.tv" target="_blank" rel="noopener nofollow">Okko</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-line">
+    <div class="container-x py-4 text-xs leading-relaxed text-muted">
+      <p>
+        © 2022–{year} NetflixRus.com — информационный каталог. Сайт не является
+        сервисом Netflix и не размещает видео. Товарные знаки принадлежат их
+        правообладателям. Цены и условия площадок могут меняться — уточняйте на
+        официальных сайтах.
+      </p>
+    </div>
+  </div>
+</footer>

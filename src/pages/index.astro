@@ -1,0 +1,346 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SerialCard from '../components/SerialCard.astro';
+import CatalogSearch from '../components/CatalogSearch.astro';
+import { serials, KINOPOISK_MIRRORS } from '../utils/serials';
+import { PLATFORM_GROUPS } from '../utils/platforms';
+
+const title = 'Смотрим сериалы Нетфликс на Русском — все релизы Netflix онлайн';
+const description =
+  `Каталог всех сериалов Netflix на русском языке: Wednesday, Ведьмак, Очень странные дела и ещё ${serials.length - 3}+ релизов. Где смотреть онлайн, сравнение площадок и 3 дня бесплатного доступа.`;
+
+const steps = [
+  {
+    img: '/netflixrus/pic1.png',
+    alt: 'Регистрация на SakhTV.Club — ввод e-mail и пароля',
+    title: 'Зарегистрируйтесь',
+    text: 'Откройте SakhTV.Club и нажмите «Регистрация»: введите e-mail и пароль. Это занимает около 30 секунд, банковская карта не нужна.',
+  },
+  {
+    img: '/netflixrus/pic2.png',
+    alt: 'Подтверждение e-mail в письме от SakhTV.Club',
+    title: 'Подтвердите e-mail',
+    text: 'Проверьте почту и перейдите по ссылке подтверждения из письма.',
+  },
+  {
+    img: '/netflixrus/pic3.png',
+    alt: 'Подключение Telegram-бота SakhTV — 3 дня бесплатного доступа',
+    title: 'Подключите Telegram-бота',
+    text: 'Привяжите аккаунт к Telegram-боту SakhTV — и получите 3 дня полного доступа бесплатно: весь каталог Netflix-сериалов в HD без рекламы.',
+  },
+];
+
+const faq = [
+  {
+    q: 'Можно ли смотреть сериалы Netflix на русском языке?',
+    a: 'Да. Большинство релизов Netflix доступны с русской озвучкой или субтитрами на онлайн-площадках. В нашем каталоге собраны все сериалы Netflix — на странице каждого тайтла есть ссылки, где смотреть его на русском.',
+  },
+  {
+    q: 'Нужен ли VPN, чтобы смотреть сериалы Нетфликс?',
+    a: 'Сам сервис Netflix в России напрямую не работает: нужен VPN и зарубежная банковская карта. Альтернатива — онлайн-кинотеатры из нашего списка площадок: они показывают те же сериалы Netflix с русским переводом и без VPN.',
+  },
+  {
+    q: 'Правда ли, что на SakhTV.Club дают 3 дня бесплатно?',
+    a: 'Да. Достаточно зарегистрироваться, подтвердить e-mail и подключить Telegram-бота — 3 дня полного доступа без привязки карты. После окончания триала деньги сами не спишутся: карта не привязана.',
+  },
+  {
+    q: 'На каких устройствах можно смотреть?',
+    a: 'Онлайн-кинотеатры работают в браузере на любой ОС, у многих есть приложения для Android и Smart TV. Каталог адаптирован под телефоны, планшеты, компьютеры и телевизоры.',
+  },
+  {
+    q: 'Как часто обновляется каталог релизов Netflix?',
+    a: 'Каталог синхронизируется с источником ежедневно: новые сезоны и премьеры Netflix появляются в списке в течение суток после выхода.',
+  },
+];
+
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Сериалы Netflix на русском языке',
+  numberOfItems: serials.length,
+  itemListElement: serials.map((s, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    url: new URL(`/serial/${s.slug}`, Astro.site).href,
+    name: s.name,
+  })),
+};
+
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'NetflixRus.com',
+  url: Astro.site?.href,
+  description,
+  inLanguage: 'ru-RU',
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<Layout title={title} description={description}>
+  <script type="application/ld+json" set:html={JSON.stringify(website)} />
+  <script type="application/ld+json" set:html={JSON.stringify(itemList)} />
+  <script type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+
+  <!-- ═══ HERO ═══ -->
+  <section class="relative overflow-hidden border-b border-line">
+    <div
+      class="pointer-events-none absolute inset-0"
+      aria-hidden="true"
+      style="background:
+        radial-gradient(60rem 30rem at 85% -10%, rgba(229,9,20,.28), transparent 60%),
+        radial-gradient(40rem 24rem at 10% 110%, rgba(229,9,20,.12), transparent 60%);"
+    >
+    </div>
+    <div class="container-x relative py-16 sm:py-24">
+      <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-line bg-panel px-3 py-1 text-xs font-bold uppercase tracking-wide text-muted">
+        <span class="h-2 w-2 rounded-full bg-brand"></span>
+        Каталог релизов Netflix · {serials.length} сериалов
+      </p>
+      <h1 class="max-w-3xl text-3xl font-extrabold leading-tight sm:text-5xl">
+        Смотрим сериалы Нетфликс на&nbsp;Русском
+      </h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+        Все релизы Netflix в одном каталоге — от «Очень странных дел» и «Ведьмака»
+        до свежих премьер. Русская озвучка и субтитры, HD-качество, без VPN.
+        Выбирайте сериал и смотрите онлайн на удобной площадке.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a
+          href="#catalog"
+          class="rounded-xl bg-brand px-6 py-3 font-bold text-white transition-colors hover:bg-brand-hover"
+        >
+          Открыть каталог сериалов
+        </a>
+        <a
+          href="#besplatno"
+          class="rounded-xl border border-line bg-panel px-6 py-3 font-bold text-white transition-colors hover:border-brand"
+        >
+          3 дня бесплатно
+        </a>
+      </div>
+      <dl class="mt-10 grid max-w-2xl grid-cols-3 gap-3 text-center">
+        <div class="rounded-xl border border-line bg-panel px-3 py-4">
+          <dt class="text-xs text-muted">Сериалов Netflix</dt>
+          <dd class="text-2xl font-extrabold text-brand">{serials.length}</dd>
+        </div>
+        <div class="rounded-xl border border-line bg-panel px-3 py-4">
+          <dt class="text-xs text-muted">Перевод</dt>
+          <dd class="text-2xl font-extrabold">Русский</dd>
+        </div>
+        <div class="rounded-xl border border-line bg-panel px-3 py-4">
+          <dt class="text-xs text-muted">Качество</dt>
+          <dd class="text-2xl font-extrabold">HD–4K</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ═══ КАТАЛОГ NETFLIX ═══ -->
+  <section id="catalog" class="container-x scroll-mt-20 py-14">
+    <h2 class="text-2xl font-extrabold sm:text-3xl">
+      Все сериалы Netflix — полный каталог релизов
+    </h2>
+    <p class="mt-3 max-w-2xl text-muted">
+      Отдельный блок со всеми релизами Нетфликса: отсортированы по рейтингу
+      Кинопоиска. Нажмите на постер — на странице сериала найдёте описание,
+      рейтинг и все ссылки, где смотреть его на русском языке.
+    </p>
+    <div class="mt-8">
+      <CatalogSearch />
+      <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+        {serials.map((s, i) => (
+          <SerialCard serial={s} eager={i < 6} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ ГДЕ СМОТРЕТЬ ═══ -->
+  <section id="gde-smotret" class="scroll-mt-20 border-y border-line bg-panel py-14">
+    <div class="container-x">
+      <h2 class="text-2xl font-extrabold sm:text-3xl">Где смотреть сериалы Нетфликс на русском</h2>
+      <p class="mt-3 max-w-2xl text-muted">
+        Ресурсы, где доступны релизы Netflix с русским переводом. Основная
+        наша площадка — SakhTV.Club: без рекламы, без VPN и с бесплатным стартом.
+      </p>
+
+      <div class="mt-8 grid gap-4 lg:grid-cols-3">
+        <!-- Основная площадка -->
+        <div class="rounded-2xl border-2 border-brand bg-panel-2 p-6 lg:col-span-2">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wide text-brand-soft">Наша рекомендация</p>
+              <p class="mt-1 text-2xl font-extrabold">SakhTV.Club</p>
+            </div>
+            <span class="rounded-lg bg-brand px-3 py-1 text-sm font-bold text-white">3 дня бесплатно</span>
+          </div>
+          <ul class="mt-4 grid gap-2 text-sm text-muted sm:grid-cols-2">
+            <li>✓ Русская озвучка и субтитры</li>
+            <li>✓ HD и Full HD, местами 4K</li>
+            <li>✓ Без рекламы и без VPN</li>
+            <li>✓ Триал без банковской карты</li>
+          </ul>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a
+              href="https://sakhtv.club"
+              target="_blank"
+              rel="noopener nofollow"
+              class="rounded-xl bg-brand px-6 py-3 font-bold text-white transition-colors hover:bg-brand-hover"
+            >
+              Смотреть на SakhTV.Club
+            </a>
+            <a
+              href="#besplatno"
+              class="rounded-xl border border-line px-6 py-3 font-bold transition-colors hover:border-brand"
+            >
+              Как получить 3 дня бесплатно
+            </a>
+          </div>
+        </div>
+
+        <!-- Зеркала Кинопоиска -->
+        <div class="rounded-2xl border border-line bg-panel-2 p-6">
+          <p class="text-lg font-extrabold">Зеркала Кинопоиска</p>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            Каталог тайтлов с рейтингами и плеерами. Прямые ссылки на каждый
+            сериал — на страницах каталога выше.
+          </p>
+          <ul class="mt-4 flex flex-wrap gap-2">
+            {KINOPOISK_MIRRORS.map(([name, base]) => (
+              <li>
+                <a
+                  href={base}
+                  target="_blank"
+                  rel="noopener nofollow"
+                  class="inline-block rounded-lg border border-line bg-panel px-3 py-1.5 text-sm font-semibold transition-colors hover:border-brand"
+                >
+                  {name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ СРАВНЕНИЕ ПЛОЩАДОК ═══ -->
+  <section id="ploshchadki" class="container-x scroll-mt-20 py-14">
+    <h2 class="text-2xl font-extrabold sm:text-3xl">
+      Сравнение площадок: где смотреть сериалы в 2026 году
+    </h2>
+    <p class="mt-3 max-w-2xl text-muted">
+      Актуальные цены и особенности сервисов для просмотра фильмов и сериалов
+      онлайн — от официальных подписок до бесплатных ресурсов.
+    </p>
+
+    {PLATFORM_GROUPS.map((group) => (
+      <div class="mt-10">
+        <h3 class="text-xl font-extrabold">
+          {group.title}
+        </h3>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {group.platforms.map((p) => (
+            <a
+              href={p.url}
+              target="_blank"
+              rel="noopener nofollow"
+              class="group flex gap-4 rounded-2xl border border-line bg-panel p-4 transition-colors hover:border-brand"
+            >
+              {p.logo && (
+                <img
+                  src={p.logo}
+                  alt={`Логотип ${p.name}`}
+                  width="48"
+                  height="48"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-12 w-12 flex-none rounded-lg bg-ink object-contain p-1"
+                />
+              )}
+              <div class="min-w-0">
+                <p class="font-bold group-hover:text-brand">{p.name}</p>
+                <p class="mt-0.5 text-sm">
+                  <span class="font-semibold">{p.price}</span>
+                  <span class="text-muted"> · {p.ads}</span>
+                </p>
+                <p class="mt-1 line-clamp-2 text-sm text-muted">{p.desc}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <!-- ═══ 3 ДНЯ БЕСПЛАТНО ═══ -->
+  <section id="besplatno" class="scroll-mt-20 border-y border-line bg-panel py-14">
+    <div class="container-x">
+      <h2 class="text-2xl font-extrabold sm:text-3xl">
+        3 дня бесплатного доступа на SakhTV.Club
+      </h2>
+      <p class="mt-3 max-w-2xl text-muted">
+        Полный доступ ко всем сериалам Netflix на русском — без банковской карты
+        и скрытых условий. Три простых шага:
+      </p>
+      <ol class="mt-8 grid gap-6 md:grid-cols-3">
+        {steps.map((step, i) => (
+          <li class="rounded-2xl border border-line bg-panel-2 p-5">
+            <img
+              src={step.img}
+              alt={step.alt}
+              width="480"
+              height="303"
+              loading="lazy"
+              decoding="async"
+              class="w-full rounded-xl border border-line"
+            />
+            <p class="mt-4 flex items-center gap-2 font-extrabold">
+              <span class="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-brand text-sm text-white">
+                {i + 1}
+              </span>
+              {step.title}
+            </p>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{step.text}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="mt-8">
+        <a
+          href="https://sakhtv.club"
+          target="_blank"
+          rel="noopener nofollow"
+          class="inline-block rounded-xl bg-brand px-8 py-4 text-lg font-bold text-white transition-colors hover:bg-brand-hover"
+        >
+          Начать смотреть бесплатно
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FAQ ═══ -->
+  <section id="faq" class="container-x scroll-mt-20 py-14">
+    <h2 class="text-2xl font-extrabold sm:text-3xl">Частые вопросы</h2>
+    <div class="mt-6 max-w-3xl divide-y divide-line">
+      {faq.map((f) => (
+        <details class="group py-4">
+          <summary class="cursor-pointer list-none font-bold marker:hidden">
+            <span class="mr-2 text-brand group-open:rotate-90 transition-transform">▸</span>
+            {f.q}
+          </summary>
+          <p class="mt-3 pl-6 leading-relaxed text-muted">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</Layout>
